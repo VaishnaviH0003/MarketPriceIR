@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MarketPriceIR</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="bg"></div>
+
+    <section class="hero">
+
+        <div class="hero-box">
+
+            <div class="logo" aria-hidden="true">🌾</div>
+
+            <h1>MarketPriceIR</h1>
+
+            <p class="hero-subtitle">AI-Powered Crop Selling Decision Platform</p>
+
+            <div class="hero-pill-row" aria-label="Key features">
+                <span class="hero-pill">🚀 Best-profit ranking</span>
+                <span class="hero-pill">📍 Distance + transport aware</span>
+                <span class="hero-pill">📈 Trend & demand boosted</span>
+            </div>
+
+            <form action="/analyze" method="POST" class="analyze-form" id="analyzeForm" novalidate>
+
+                <div class="search-box" role="group" aria-label="Market analysis form">
+
+                    <div class="field">
+                        <label for="query" class="sr-only">Crop and location</label>
+                        <input
+                            id="query"
+                            type="text"
+                            name="query"
+                            placeholder="e.g. best market to sell onions from mysore"
+                            autocomplete="off"
+                            spellcheck="false"
+                            required
+                            aria-describedby="queryHint queryError">
+                        <div class="field-hint" id="queryHint">Try: <span>onion + mysore</span> / <span>tomato + bangalore</span></div>
+                        <div class="field-error" id="queryError" aria-live="polite"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="quantity" class="sr-only">Quantity in quintals</label>
+                        <input
+                            id="quantity"
+                            type="number"
+                            name="quantity"
+                            min="1"
+                            step="1"
+                            placeholder="Quantity (Quintals)"
+                            required
+                            aria-describedby="quantityError">
+                        <div class="field-error" id="quantityError" aria-live="polite"></div>
+                    </div>
+
+                    <button id="submitBtn" type="submit" aria-label="Analyze market and find best profit">Analyze Market</button>
+
+                </div>
+
+                <div class="loading-row" aria-live="polite" aria-atomic="true">
+                    <div class="spinner" id="loadingSpinner" role="status" aria-hidden="true"></div>
+                    <div class="loading-text" id="loadingText">Analyzing markets…</div>
+                </div>
+
+                <div class="empty-state" id="client-empty" aria-live="polite"></div>
+
+            </form>
+
+            <script>
+                (function () {
+                    const form = document.getElementById('analyzeForm');
+                    const submitBtn = document.getElementById('submitBtn');
+                    const spinner = document.getElementById('loadingSpinner');
+                    const loadingText = document.getElementById('loadingText');
+                    const query = document.getElementById('query');
+                    const quantity = document.getElementById('quantity');
+                    const queryError = document.getElementById('queryError');
+                    const quantityError = document.getElementById('quantityError');
+
+                    const setError = (el, msg) => {
+                        el.textContent = msg || '';
+                        el.dataset.visible = msg ? 'true' : 'false';
+                    };
+
+                    const validate = () => {
+                        let ok = true;
+                        const q = (query.value || '').trim();
+
+                        if (!q) {
+                            setError(queryError, 'Please enter crop + location keywords (e.g., onion mysore).');
+                            ok = false;
+                        } else {
+                            setError(queryError, '');
+                        }
+
+                        const val = Number(quantity.value);
+                        if (!Number.isFinite(val) || val < 1) {
+                            setError(quantityError, 'Quantity must be at least 1 quintal.');
+                            ok = false;
+                        } else {
+                            setError(quantityError, '');
+                        }
+
+                        return ok;
+                    };
+
+                    form.addEventListener('submit', function (e) {
+                        if (!validate()) {
+                            e.preventDefault();
+                            return;
+                        }
+
+                        const loadingRow = document.querySelector('.loading-row');
+                        submitBtn.disabled = true;
+                        submitBtn.setAttribute('aria-disabled', 'true');
+                        spinner.classList.add('visible');
+                        loadingText.classList.add('visible');
+                        loadingRow.classList.add('visible');
+
+                    });
+
+                    // Live clear errors while typing
+                    query.addEventListener('input', () => setError(queryError, ''));
+                    quantity.addEventListener('input', () => setError(quantityError, ''));
+                })();
+            </script>
+
+
+            <footer class="footer-note">
+                Results are computed from the CSV datasets. Enter crop + location keywords (example: “onion mysore”).
+            </footer>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
+

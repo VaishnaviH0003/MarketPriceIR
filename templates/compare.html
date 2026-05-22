@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Comparison</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="bg"></div>
+
+    <section class="results">
+        <a href="/" class="back-btn">← Back</a>
+
+
+        <div class="table-box">
+
+            <h2>📊 Market Comparison</h2>
+            <div class="table-subtitle">Ranked by total profit (price - transport + trend/demand bonuses).</div>
+
+            {% if result_heading %}
+            <div class="compare-heading">
+                <div class="compare-pill">For <b>{{ result_heading.crop }}</b></div>
+                <div class="compare-pill">Quantity: <b>{{ result_heading.quantity }} Qt</b></div>
+                <div class="compare-pill">Location: <b>{{ result_heading.location }}</b></div>
+            </div>
+            {% endif %}
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Market</th>
+                            <th>Price</th>
+                            <th>Transport</th>
+                            <th>Distance</th>
+                            <th>Trend</th>
+                            <th>Profit</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for row in comparison %}
+                        <tr class="comp-row">
+                            <td><span class="row-tag other">{{ row.market }}</span></td>
+                            <td>₹ {{ row.price }}</td>
+                            <td>₹ {{ row.transport }}</td>
+                            <td>{{ row.distance }} km</td>
+                            <td>
+                                <span class="row-tag {{ 'inc' if row.trend == 'Increasing' else 'other' }}">{{ row.trend }}</span>
+                            </td>
+                            <td><span class="profit-tag">₹ {{ row.profit }}</span></td>
+                        </tr>
+                        {% endfor %}
+
+                        {% if comparison|length == 0 %}
+                        <tr class="no-rows">
+                            <td colspan="6">No comparison rows available for this crop + location.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="empty-state" aria-live="polite"></div>
+    </section>
+</body>
+
+</html>
+

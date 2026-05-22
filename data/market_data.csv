@@ -1,0 +1,10 @@
+Crop,Market,District,Price,Unit,Demand
+Onion,Mysore APMC,Mysore,2400,Per Quintal,High
+Onion,Bangalore APMC,Bangalore,2600,Per Quintal,Medium
+Onion,Mandya APMC,Mandya,2300,Per Quintal,High
+Tomato,Mysore APMC,Mysore,1800,Per Quintal,High
+Tomato,Bangalore APMC,Bangalore,2000,Per Quintal,Medium
+Tomato,Mandya APMC,Mandya,1900,Per Quintal,High
+Rice,Mysore APMC,Mysore,3000,Per Quintal,Medium
+Rice,Bangalore APMC,Bangalore,3200,Per Quintal,Low
+Rice,Mandya APMC,Mandya,3100,Per Quintal,High

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Result</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<section class="results">
+
+    <a href="/" class="back-btn">← Back</a>
+
+    {% if result %}
+
+    <div class="hero-result">
+
+        <div class="top-card">
+
+            <div class="badge">BEST MARKET</div>
+
+            <div class="top-heading">
+                <h2>{{ result.market }}</h2>
+                <div class="top-sub">For <span class="accent">{{ result.crop }}</span> · {{ result.quantity }} Qt</div>
+            </div>
+
+            <div class="price">₹ {{ result.price }}</div>
+            <div class="unit">Per {{ result.unit }}</div>
+
+            <div class="profit">Total Profit: ₹ {{ result.profit }}</div>
+
+            <div class="meta-row">
+                <span class="meta-pill trend-pill">📈 Trend: <b>{{ result.trend }}</b></span>
+                <span class="meta-pill demand-pill">🧾 Demand: <b>{{ result.demand }}</b></span>
+                <span class="meta-pill location-pill">📍 {{ result.distance }} km</span>
+            </div>
+
+            <div class="summary-row">
+                <div class="summary-chip">
+                    <div class="summary-label">Transport Cost</div>
+                    <div class="summary-value">₹ {{ result.transport }}</div>
+                </div>
+                <div class="summary-chip">
+                    <div class="summary-label">Distance</div>
+                    <div class="summary-value">{{ result.distance }} km</div>
+                </div>
+                <div class="summary-chip">
+                    <div class="summary-label">Quantity</div>
+                    <div class="summary-value">{{ result.quantity }} Qt</div>
+                </div>
+                <div class="summary-chip">
+                    <div class="summary-label">District</div>
+                    <div class="summary-value">{{ result.district }}</div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="mini-insights" role="note" aria-label="Why this market is recommended">
+                <div class="insight">
+                    <div class="insight-title">Why it wins</div>
+                    <div class="insight-text">Higher price, manageable transport cost, and favorable trend/demand bonuses.</div>
+                </div>
+                <div class="insight insight-2">
+                    <div class="insight-title">Profit model</div>
+                    <div class="insight-text">Profit = (Price − Transport + Trend/Demand bonuses) × Quantity</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="recommendation">
+            <h2>🧠 Smart Recommendation</h2>
+            <p>{{ result.recommendation }}</p>
+        </div>
+
+    </div>
+
+
+        <div class="table-box" id="marketComparison">
+        <h2>📊 Market Comparison</h2>
+        <div class="table-subtitle">Ranked by total profit (price - transport + trend/demand bonuses).</div>
+
+        <table id="comparisonTable">
+
+
+
+            <thead>
+            
+                <tr>
+                    <th>Market</th>
+                    <th>Price</th>
+                    <th>Transport</th>
+                    <th>Distance</th>
+                    <th>Trend</th>
+                    <th>Profit</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in comparison %}
+                <tr class="comp-row">
+                    <td><span class="row-tag other">{{ row.market }}</span></td>
+                    <td>₹ {{ row.price }}</td>
+                    <td>₹ {{ row.transport }}</td>
+                    <td>{{ row.distance }} km</td>
+                    <td>
+                        <span class="row-tag {{ 'inc' if row.trend == 'Increasing' else 'other' }}">{{ row.trend }}</span>
+                    </td>
+                    <td><span class="profit-tag">₹ {{ row.profit }}</span></td>
+                </tr>
+                {% endfor %}
+
+                {% if comparison|length == 0 %}
+                <tr class="no-rows">
+                    <td colspan="6">No comparison rows available for this crop + location.</td>
+                </tr>
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="top-card empty-result">
+        <div class="badge">NO MATCH</div>
+        <h2>Try a different crop + location</h2>
+        <p class="empty-text">We couldn’t find a valid combination from the available datasets.</p>
+        <div class="empty-help">
+            <span class="row-tag other">onion · mysore</span>
+            <span class="row-tag other">tomato · bangalore</span>
+            <span class="row-tag other">rice · mandya</span>
+        </div>
+    </div>
+
+    <div class="table-box">
+        <h2>📊 Market Comparison</h2>
+        <div class="table-subtitle">No results to compare for this crop + location.</div>
+    </div>
+
+
+    {% endif %}
+
+
+</section>
+
+</body>
+
+</html>
+

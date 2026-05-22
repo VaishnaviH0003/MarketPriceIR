@@ -1,0 +1,12 @@
+FarmerLocation,Market,Distance,TransportCost
+Mysore,Mysore APMC,10,100
+Mysore,Bangalore APMC,145,500
+Mysore,Mandya APMC,45,150
+
+Mandya,Mysore APMC,45,150
+Mandya,Bangalore APMC,100,350
+Mandya,Mandya APMC,5,50
+
+Bangalore,Mysore APMC,145,500
+Bangalore,Bangalore APMC,8,80
+Bangalore,Mandya APMC,100,350
